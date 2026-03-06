@@ -1,0 +1,732 @@
+@import 'tailwindcss';
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* =====================================================
+   COLOR SYSTEM
+   --bg-deep:      #080b12   darkest background
+   --bg-base:      #0d1117   main page bg (GitHub-dark level)
+   --bg-card:      #161b27   card/surface bg
+   --bg-elevated:  #1c2333   elevated panels, modals
+   --accent:       #6ee7b7   emerald green — fresh, confident, modern
+   --accent-dim:   #34d399   slightly brighter for hover
+   --accent-glow:  rgba(110,231,183,0.12)  soft glow
+   --indigo:       #818cf8   secondary accent for tags/links
+   --text-primary: #f0f6fc   near-white — crisp and readable
+   --text-secondary:#b8c4d4  silver-blue — secondary info
+   --text-muted:   #6b7a99   labels, placeholders
+   --border:       rgba(255,255,255,0.07)
+   --border-accent:rgba(110,231,183,0.25)
+===================================================== */
+
+:root {
+  --bg-deep:        #080b12;
+  --bg-base:        #0d1117;
+  --bg-card:        #161b27;
+  --bg-elevated:    #1c2333;
+  --accent:         #6ee7b7;
+  --accent-dim:     #34d399;
+  --accent-glow:    rgba(110,231,183,0.12);
+  --accent-glow-md: rgba(110,231,183,0.2);
+  --indigo:         #818cf8;
+  --indigo-dim:     #6366f1;
+  --text-primary:   #f0f6fc;
+  --text-secondary: #b8c4d4;
+  --text-muted:     #6b7a99;
+  --border:         rgba(255,255,255,0.07);
+  --border-accent:  rgba(110,231,183,0.22);
+}
+
+/* =====================================================
+   GLOBAL RESET
+===================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg-base);
+  overflow-x: hidden;
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* =====================================================
+   TYPOGRAPHY
+===================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+p {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+span, label, li {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+}
+
+strong, b {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: #2a3450;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   NAV LINKS
+===================================================== */
+
+.nav-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* =====================================================
+   HERO GLOW
+===================================================== */
+
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110,231,183,0.07) 0%, transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.5s ease, top 0.5s ease;
+}
+
+/* =====================================================
+   FADE IN
+===================================================== */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+              transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =====================================================
+   HERO ANIMATE
+===================================================== */
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-animate {
+  animation: heroFade 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0;
+}
+
+/* =====================================================
+   HERO TEXT
+===================================================== */
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+
+/* The accent name word — emerald green */
+.hero-name-accent {
+  color: var(--accent);
+}
+
+.hero-tagline {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* Available badge */
+.hero-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn-primary {
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--accent);
+  color: #071510;           /* very dark green-black — max contrast on emerald */
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 0 0 var(--accent-glow-md);
+}
+
+.btn-primary:hover {
+  background: #a7f3d0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--accent-glow-md);
+}
+
+.btn-secondary {
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  border: 1px solid rgba(110,231,183,0.3);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--accent-glow);
+  border-color: rgba(110,231,183,0.6);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* =====================================================
+   SKILL BAR
+===================================================== */
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent-dim), var(--accent));
+  transform-origin: left;
+  animation: growBar 1.3s cubic-bezier(0.16,1,0.3,1) forwards;
+  transform: scaleX(0);
+}
+
+@keyframes growBar {
+  to { transform: scaleX(1); }
+}
+
+/* =====================================================
+   SKILL CHIPS
+===================================================== */
+
+.skill-category-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.skill-item {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(110,231,183,0.05);
+  border: 1px solid rgba(110,231,183,0.15);
+  transition: all 0.2s ease;
+  display: inline-block;
+  cursor: default;
+}
+
+.skill-item:hover {
+  background: rgba(110,231,183,0.12);
+  color: var(--accent);
+  border-color: rgba(110,231,183,0.35);
+  transform: translateY(-1px);
+}
+
+.proficiency-label {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.proficiency-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* =====================================================
+   TAG / CHIP
+===================================================== */
+
+.tag-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(129,140,248,0.25);
+  background: rgba(129,140,248,0.08);
+  color: var(--indigo);
+  display: inline-block;
+}
+
+/* =====================================================
+   PROJECT CARDS
+===================================================== */
+
+.proj-card {
+  cursor: pointer;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+  position: relative;
+}
+
+.proj-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(110,231,183,0.04), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.proj-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-accent);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5),
+              0 0 0 1px rgba(110,231,183,0.1),
+              0 0 40px rgba(110,231,183,0.05);
+}
+
+.proj-card:hover::before {
+  opacity: 1;
+}
+
+.proj-card img {
+  transition: transform 0.7s ease;
+  display: block;
+  width: 100%;
+}
+
+.proj-card:hover img {
+  transform: scale(1.06);
+}
+
+.proj-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.proj-card .domain-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.proj-card p {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* =====================================================
+   EXPERIENCE CARD
+===================================================== */
+
+.exp-card {
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.exp-card:hover {
+  border-color: var(--border-accent);
+  background: #19223a;
+  transform: translateX(3px);
+}
+
+.exp-card:hover::after {
+  opacity: 1;
+}
+
+.exp-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+}
+
+.exp-card .company {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exp-card p {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal-bd {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5,8,15,0.92);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  animation: bdIn 0.2s ease;
+}
+
+@keyframes bdIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 920px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  animation: boxIn 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+.modal-box::-webkit-scrollbar { width: 4px; }
+.modal-box::-webkit-scrollbar-thumb {
+  background: #2a3450;
+  border-radius: 4px;
+}
+
+@keyframes boxIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modal-box h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.modal-box p {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.modal-box .section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   FORM INPUT
+===================================================== */
+
+.c-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  resize: none;
+}
+
+.c-input:focus {
+  border-color: rgba(110,231,183,0.4);
+  background: rgba(110,231,183,0.03);
+}
+
+.c-input::placeholder {
+  color: #3a4560;
+  font-weight: 400;
+}
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(8,11,18,0.98);
+  backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  animation: bdIn 0.2s ease;
+}
+
+.mobile-nav-link {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+  letter-spacing: -0.03em;
+}
+
+.mobile-nav-link:hover {
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+/* =====================================================
+   PIPELINE ROW
+===================================================== */
+
+.pipe-row {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.pipe-row:hover {
+  background: rgba(110,231,183,0.04);
+}
+
+.pipe-row span.step-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pipe-row span.step-file {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pipe-row p {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+@keyframes pdot2 {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* =====================================================
+   STAT CARDS (ProjectStats component)
+===================================================== */
+
+.ps-count {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.ps-label {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.45;
+  white-space: pre-line;
+  margin-top: 4px;
+}
+
+/* =====================================================
+   UTILITY — GLOWING ACCENT LINE
+===================================================== */
+
+.accent-line {
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+/* =====================================================
+   SELECTION HIGHLIGHT
+===================================================== */
+
+::selection {
+  background: rgba(110,231,183,0.25);
+  color: var(--text-primary);
+}
