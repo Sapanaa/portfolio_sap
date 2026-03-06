@@ -5,25 +5,25 @@
 // ─────────────────────────────────────────────────────
 const CERTIFICATES = [
   {
-    title: "Python: Beginner to Advanced For Data Professionals",
-    issuer: "Code Basics",
-    date: "Oct 18, 2025",
+    title: "ASSOCIATE DATA SCIENTIST",
+    issuer: "Datacamp",
+    date: "Dec 23, 2025",
     guid: "CB-48-617889",
-    image: "",   // ← paste certificate image path e.g. "/certs/python.png"
+    image: "certi/data_scientist.png",   // ← paste certificate image path e.g. "/certs/python.png"
   },
   {
-    title: "SQL for Data Science",
-    issuer: "Code Basics",
-    date: "Oct 18, 2025",
+    title: "AI ENGINEER FOR DATA SCIENTISTS ASSOCIATE",
+    issuer: "Datacamp",
+    date: "Dec 27, 2025",
     guid: "CB-82-617889",
-    image: "",   // ← paste certificate image path
+    image: "certi/AI_eng_data.png",   // ← paste certificate image path
   },
   {
-    title: "Machine Learning Fundamentals",
-    issuer: "Code Basics",
+    title: "CCNA: SWITCHING, ROUTING AND WIRELESS ESSENTIALS",
+    issuer: "Cisco",
     date: "Nov 2025",
     guid: "CB-33-000001",
-    image: "",
+    image: "certi/ccna.png",
   },
 ];
 // ─────────────────────────────────────────────────────
@@ -239,7 +239,7 @@ export default function Certifications() {
               {/* Certificate image or placeholder */}
               <div className="cert-img-wrap">
                 {cert.image ? (
-                  <img src={cert.image} alt={cert.title} />
+                  <img src={cert.image}  />
                 ) : (
                   <div className="cert-placeholder">
                     {/* Gold medal badge */}

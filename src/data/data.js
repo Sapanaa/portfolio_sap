@@ -19,8 +19,8 @@ export const SKILLS = [
 
 export const EXPERIENCE = [
   {
-    role: "Data Science Intern", company: "Analytics Firm", period: "2024 – Present",
-    desc: "Built end-to-end ML pipelines, deployed models via FastAPI on AWS, and automated CI/CD with GitHub Actions.",
+    role: "Data Science and Software Engineering Intern", company: "Horario.co (TechForge Solutions)", period: "2024 – 2025",
+    desc: "Implemented data preprocessing pipelines using Python (Pandas,NumPy) to clean and transform production datasets for analytics workflows.",
     tags: ["Python", "FastAPI", "AWS", "Docker"], current: true,
   },
 ];
